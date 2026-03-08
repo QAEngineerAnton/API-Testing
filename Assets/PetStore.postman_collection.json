@@ -1,0 +1,630 @@
+{
+  "info": {
+    "_postman_id": "07b2c691-8c75-4d2e-91dd-5f5ac1196659",
+    "name": "PetStore",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52806282",
+    "_collection_link": "https://go.postman.co/collection/52806282-07b2c691-8c75-4d2e-91dd-5f5ac1196659?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "pet",
+      "item": [
+        {
+          "name": "FindPetByID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/pet/{{petID}}",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "pet",
+                "{{petID}}"
+              ]
+            },
+            "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+          },
+          "response": []
+        },
+        {
+          "name": "findByStatus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/pet/findByStatus?status=available",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "pet",
+                "findByStatus"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "available"
+                },
+                {
+                  "key": "status",
+                  "value": "pending",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "sold",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+          },
+          "response": []
+        },
+        {
+          "name": "UpdatePet",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 12,\n  \"category\": {\n    \"id\": 0,\n    \"name\": \"string\"\n  },\n  \"name\": \"Test_cat\",\n  \"photoUrls\": [\n    \"string\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 0,\n      \"name\": \"string\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/pet",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "pet"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "photoUrls",
+                  "value": "None",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AddNewPet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 12,\n  \"category\": {\n    \"id\": 0,\n    \"name\": \"string\"\n  },\n  \"name\": \"doggie_test\",\n  \"photoUrls\": [\n    \"string\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 0,\n      \"name\": \"string\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/pet",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "pet"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "0",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "photoUrls",
+                  "value": "None",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload_Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "additionalMetadata",
+                "value": "test",
+                "type": "text"
+              },
+              {
+                "key": "file",
+                "value": "file.png",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/pet/{{petID}}/uploadImage",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "pet",
+                "{{petID}}",
+                "uploadImage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateWIthForm",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/pet/{{petID}}?name=doggie&status=pending",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "pet",
+                "{{petID}}"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "doggie"
+                },
+                {
+                  "key": "status",
+                  "value": "pending"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletes a pet",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/pet/{{petID}}?api_key=special-key",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "pet",
+                "{{petID}}"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "special-key"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "item": [
+        {
+          "name": "GetPet'sInventory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "additionalProp1",
+                "value": "0",
+                "type": "text"
+              },
+              {
+                "key": "additionalProp2",
+                "value": "0",
+                "type": "text"
+              },
+              {
+                "key": "additionalProp3",
+                "value": "0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_URL}}/store/inventory",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "store",
+                "inventory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PlaceAnOrder",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"petId\": 93,\n  \"quantity\": 0,\n  \"shipDate\": \"2026-03-02T14:48:41.634Z\",\n  \"status\": \"placed\",\n  \"complete\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/store/order?id=1&petId={{petID}}&quantity=10&shipDate=2026-03-02T14:48:41.634Z&status=placed&complete=true",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "store",
+                "order"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                },
+                {
+                  "key": "petId",
+                  "value": "{{petID}}"
+                },
+                {
+                  "key": "quantity",
+                  "value": "10"
+                },
+                {
+                  "key": "shipDate",
+                  "value": "2026-03-02T14:48:41.634Z"
+                },
+                {
+                  "key": "status",
+                  "value": "placed"
+                },
+                {
+                  "key": "complete",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FindOrderByID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/store/order/{{orderID}}",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "store",
+                "order",
+                "{{orderID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteAnOrder",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/store/order/{{orderID}}",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "store",
+                "order",
+                "{{orderID}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "createwithArray",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n    {\n    \"id\": 1,\n    \"username\": \"Lisa\",\n    \"firstName\": \"Liza\",\n    \"lastName\": \"Petrova\",\n    \"email\": \"Petrova@mail.ru\",\n    \"password\": \"qwerty\",\n    \"phone\": \"string\",\n    \"userStatus\": 1\n    }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/user/createWithArray",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "user",
+                "createWithArray"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CreateUser",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"username\": \"Lisa\",\n  \"firstName\": \"Liza\",\n  \"lastName\": \"Petrova\",\n  \"email\": \"Petrova@mail.ru\",\n  \"password\": \"qwerty\",\n  \"phone\": \"string\",\n  \"userStatus\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/user",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetUserByName",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/user/{{userName}}",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "user",
+                "{{userName}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateUser",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"username\": \"Lisa\",\n  \"firstName\": \"Liza\",\n  \"lastName\": \"Petrova\",\n  \"email\": \"Petrova@mail.ru\",\n  \"password\": \"qwerty\",\n  \"phone\": \"+79999999999\",\n  \"userStatus\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/user/{{userName}}",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "user",
+                "{{userName}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LoginIntoSystem",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/user/login?username={{userName}}&password=qwerty",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "user",
+                "login"
+              ],
+              "query": [
+                {
+                  "key": "username",
+                  "value": "{{userName}}"
+                },
+                {
+                  "key": "password",
+                  "value": "qwerty"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/user/logout",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "user",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteUser",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_URL}}/user/{{userName}}",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "user",
+                "{{userName}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_URL",
+      "value": ""
+    },
+    {
+      "key": "petID",
+      "value": ""
+    },
+    {
+      "key": "orderID",
+      "value": ""
+    },
+    {
+      "key": "userName",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
